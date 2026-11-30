@@ -203,7 +203,11 @@ useEffect(() => {
 }, []);
 ```
 
+<<<<<<< HEAD
 Questo permetterà alla renderizzazione corrente di completarsi e programmerà un'altra renderizzazione sincrona per svuotare gli aggiornamenti.
+=======
+This will allow the current render to finish and schedule another synchronous render to flush the updates.
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 <Pitfall>
 

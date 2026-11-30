@@ -397,7 +397,11 @@ Per maggiori informazioni, consulta la documentazione delle [Directives](/refere
 
 Le Server Actions possono essere create in Server Components e passate come props a Client Components, oppure possono essere importate e usate in Client Components.
 
+<<<<<<< HEAD
 Per approfondire, consulta la documentazione delle [React Server Actions](/reference/rsc/server-actions).
+=======
+For more, see the docs for [React Server Actions](/reference/rsc/server-functions).
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 ## Miglioramenti in React 19 {/*improvements-in-react-19*/}
 
