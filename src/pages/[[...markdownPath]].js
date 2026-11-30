@@ -150,7 +150,7 @@ export async function getStaticPaths() {
         const res = resolve(dir, subdir);
         return (await stat(res)).isDirectory()
           ? getFiles(res)
-          : res.slice(rootDir.length + 1);
+          : res.slice(rootDir.length + 1).replace(/\\/g, '/');
       })
     );
     return (
@@ -164,7 +164,7 @@ export async function getStaticPaths() {
   // 'foo/bar/baz.md' -> ['foo', 'bar', 'baz']
   // 'foo/bar/qux/index.md' -> ['foo', 'bar', 'qux']
   function getSegments(file) {
-    let segments = file.slice(0, -3).replace(/\\/g, '/').split('/');
+    let segments = file.slice(0, -3).split('/');
     if (segments[segments.length - 1] === 'index') {
       segments.pop();
     }
