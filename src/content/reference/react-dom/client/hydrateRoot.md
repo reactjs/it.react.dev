@@ -131,7 +131,7 @@ Chiamare `root.unmount` smonterà tutti i componenti nella root e "scollegherà"
 
 ### Idratare HTML renderizzato lato server {/*hydrating-server-rendered-html*/}
 
-Se l'HTML della tua app è stato generato da [`react-dom/server`](/reference/react-dom/client/createRoot), devi *idratarlo* sul client.
+Se l'HTML della tua app è stato generato da [`react-dom/server`](/reference/react-dom/server), devi *idratarlo* sul client.
 
 ```js [[1, 3, "document.getElementById('root')"], [2, 3, "<App />"]]
 import { hydrateRoot } from 'react-dom/client';

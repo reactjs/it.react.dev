@@ -668,7 +668,7 @@ export default function TabButton({ action, children, isActive }) {
     return <b className="pending">{children}</b>;
   }
   return (
-    <button onClick={async () => {
+    <button onClick={() => {
       startTransition(async () => {
         // await all'action passata.
         // Questo permette che sia sincrona o asincrona.
@@ -1691,7 +1691,7 @@ startTransition(() => {
 });
 ```
 
-La funzione che passi a `startTransition` deve essere sincrona. Non puoi contrassegnare un aggiornamento come Transizione così:
+La funzione che passi a `startTransition` può essere sincrona o asincrona. Tuttavia, gli aggiornamenti pianificati in un callback di `setTimeout` non sono contrassegnati come Transizioni:
 
 ```js
 startTransition(() => {

@@ -58,7 +58,7 @@ Per visualizzare un'immagine, renderizza il [componente browser integrato `<img>
 
 * Non passare una stringa vuota a `src`: potrebbe indurre il browser a richiedere di nuovo la pagina corrente. React mostra un avviso in sviluppo e omette l'attributo. Per non visualizzare alcuna immagine, ometti `<img>` o passa `null` a `src`.
 * `<img>` non può avere children né usare `dangerouslySetInnerHTML`. React solleva un errore se passi una delle due cose.
-* `fetchPriority="low"` non impedisce a React di attendere che l'immagine venga caricata e decodificata durante un aggiornamento View Transition renderizzato lato client. Usa `loading="lazy"` o un gestore `onLoad` per rinunciare a questo comportamento.
+* `fetchPriority="low"` non impedisce a React di attendere che l'immagine venga caricata durante un aggiornamento View Transition renderizzato lato client. Usa `loading="lazy"` o un gestore `onLoad` per rinunciare a questo comportamento.
 
 ---
 
@@ -132,25 +132,26 @@ Per creare un hint di preload esplicito, chiama [`preload`](/reference/react-dom
 
 ### Attendere un'immagine durante una View Transition {/*waiting-for-an-image-during-a-view-transition*/}
 
-Durante un aggiornamento [`<ViewTransition>`](/reference/react/ViewTransition) renderizzato lato client, React potrebbe attendere che un'immagine si carichi e venga decodificata prima di avviare l'animazione. Questo si applica quando viene renderizzato un nuovo `<img>` con un `src` non vuoto, o quando `src` o `srcSet` di un'immagine esistente cambia. L'immagine deve trovarsi nel sottoalbero del `<ViewTransition>` e non deve avere `loading="lazy"` né un gestore `onLoad`. React non attende le immagini durante gli aggiornamenti sincroni.
+Durante un aggiornamento con [`<ViewTransition>`](/reference/react/ViewTransition), React attende fino a 500 ms che le immagini visibili si carichino prima di avviare l'animazione. Questo include gli elementi `<img>` appena renderizzati e le immagini esistenti il cui `src` o `srcSet` cambia. Impostare `loading="lazy"` o aggiungere un gestore `onLoad` esclude un'immagine da questo comportamento.
 
-Quando un boundary Suspense rivela contenuto in streaming all'interno di un `<ViewTransition>`, React potrebbe anche attendere le immagini visibili con un `src` non vuoto che non hanno `loading="lazy"`. React smette di attendere dopo un timeout, così che un'immagine lenta non blocchi l'aggiornamento all'infinito.
-
-In questo esempio, il boundary Suspense è avvolto in un `<ViewTransition>` e mostra un placeholder del profilo finché il ritratto non si è caricato.
-
-Per confronto, il secondo pulsante inserisce la stessa card direttamente nel DOM. La card appare immediatamente, e il browser visualizza l'immagine dopo che si è caricata:
+Confronta come appare la stessa immagine quando un boundary Suspense rivela il suo contenuto dentro e fuori da un `<ViewTransition>`:
 
 <Sandpack>
 
 ```js
-import { ViewTransition, Suspense, useState, startTransition } from 'react';
-import { freshImageUrl } from './image.js';
-import VanillaProfile from './VanillaProfile.js';
+import {
+  ViewTransition,
+  Suspense,
+  use,
+  useState,
+} from 'react';
+import { fetchImageSrc } from './image.js';
 
-function Profile({ src }) {
+function Profile({ cacheKey }) {
+  const src = use(fetchImageSrc(cacheKey));
   return (
     <div className="card">
-      <img src={src} alt="Jack Pope" width={80} height={80} />
+      <img src={src} alt="" width={80} height={80} />
       <p>Jack Pope</p>
     </div>
   );
@@ -166,56 +167,51 @@ function ProfilePlaceholder() {
 }
 
 export default function App() {
-  const [src, setSrc] = useState(null);
+  const [showWithTransition, setShowWithTransition] =
+    useState(false);
+  const [showWithoutTransition, setShowWithoutTransition] =
+    useState(false);
   return (
     <>
-      <button
-        onClick={() => {
-          startTransition(() => {
-            setSrc(freshImageUrl());
-          });
-        }}>
-        Mostra profilo
+      <button onClick={() => setShowWithTransition(true)}>
+        Mostra profilo con View Transition
       </button>
-      {src && (
+      {showWithTransition && (
         <ViewTransition>
           <Suspense fallback={<ProfilePlaceholder />}>
-            <Profile src={src} />
+            <Profile cacheKey="with-transition" />
           </Suspense>
         </ViewTransition>
       )}
       <hr />
-      <VanillaProfile />
-    </>
-  );
-}
-```
-
-```js src/VanillaProfile.js
-import { useRef } from 'react';
-import { freshImageUrl } from './image.js';
-
-export default function VanillaProfile() {
-  const ref = useRef(null);
-  function show() {
-    ref.current.innerHTML = `<div class="card">
-      <img src="${freshImageUrl()}" alt="Jack Pope" width="80" height="80" />
-      <p>Jack Pope</p>
-    </div>`;
-  }
-  return (
-    <>
-      <button onClick={show}>Mostra profilo (aggiornamento diretto del DOM)</button>
-      <div ref={ref} />
+      <button onClick={() => setShowWithoutTransition(true)}>
+        Mostra profilo senza View Transition
+      </button>
+      {showWithoutTransition && (
+        <Suspense fallback={<ProfilePlaceholder />}>
+          <Profile cacheKey="without-transition" />
+        </Suspense>
+      )}
     </>
   );
 }
 ```
 
 ```js src/image.js hidden
-// Aggiungi un parametro univoco così l'immagine non finisce in cache
-// e ogni esecuzione mostra lo stato di caricamento.
-export function freshImageUrl() {
+// Normalmente, la logica di caching starebbe dentro un framework.
+const cache = new Map();
+
+export function fetchImageSrc(cacheKey) {
+  if (!cache.has(cacheKey)) {
+    cache.set(cacheKey, loadImageSrc());
+  }
+  return cache.get(cacheKey);
+}
+
+async function loadImageSrc() {
+  // Ritarda la risposta così il fallback Suspense è visibile.
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  // Aggiungi un parametro univoco così l'immagine non viene messa in cache.
   return 'https://react.dev/images/team/jack-pope.jpg?t=' + Date.now();
 }
 ```
@@ -262,3 +258,5 @@ hr {
 ```
 
 </Sandpack>
+
+Con `<ViewTransition>`, React mantiene visibile lo skeleton per un massimo di 500 ms mentre l'immagine si carica, così la card può essere rivelata con l'immagine già al suo posto. Senza `<ViewTransition>`, Suspense smette di mostrare lo skeleton non appena la Promise si risolve. Se l'immagine è ancora in caricamento, la card appare prima e l'immagine compare dopo.

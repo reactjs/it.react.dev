@@ -266,7 +266,7 @@ Invece di un oggetto ref (come quello restituito da [`useRef`](/reference/react/
 
 Quando il nodo DOM `<div>` viene aggiunto allo schermo, React chiamerà la tua callback `ref` con il `node` DOM come argomento. Quando quel nodo DOM `<div>` viene rimosso, React chiamerà la funzione di cleanup restituita dalla callback.
 
-React chiamerà anche la tua callback `ref` ogni volta che passi una callback `ref` *diversa*. Nell'esempio sopra, `(node) => { ... }` è una funzione diversa a ogni renderizzazione. Quando il tuo componente viene ri-renderizzato, la funzione *precedente* verrà chiamata con `null` come argomento, e la funzione *successiva* verrà chiamata con il nodo DOM.
+React chiamerà anche la tua callback `ref` ogni volta che passi una callback `ref` *diversa*. Nell'esempio sopra, `(node) => { ... }` è una funzione diversa a ogni renderizzazione. Quando il tuo componente viene ri-renderizzato, verrà chiamata la funzione di cleanup restituita dalla funzione *precedente*, e la funzione *successiva* verrà chiamata con il nodo DOM. Se non viene restituita alcuna funzione di cleanup, la funzione *precedente* verrà invece chiamata con `null` come argomento.
 
 #### Parameters {/*ref-callback-parameters*/}
 

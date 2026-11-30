@@ -1057,7 +1057,7 @@ Scrivere chiamate `fetch` all'interno degli Effetti è un [modo popolare per rec
 Questo elenco di svantaggi non è specifico di React. Si applica al recupero dati al mount con qualsiasi libreria. Come con il routing, il data fetching non è banale da fare bene, quindi raccomandiamo i seguenti approcci:
 
 - **Se usi un [framework](/learn/creating-a-react-app#full-stack-frameworks), usa il suo meccanismo di data fetching integrato.** I framework React moderni hanno meccanismi di data fetching integrati che sono efficienti e non soffrono delle insidie sopra.
-- **Altrimenti, considera di usare o costruire una cache lato client.** Soluzioni open source popolari includono [TanStack Query](https://tanstack.com/query/latest/), [useSWR](https://swr.vercel.app/) e [React Router 6.4+.](https://beta.reactrouter.com/en/main/start/overview) Puoi costruire anche la tua soluzione, nel qual caso useresti Effetti sotto il cofano ma aggiungeresti anche logica per deduplicare le richieste, memorizzare nella cache le risposte ed evitare network waterfall (precaricando i dati o sollevando i requisiti di dati alle route).
+- **Altrimenti, considera di usare o costruire una cache lato client.** Soluzioni open source popolari includono [TanStack Query](https://tanstack.com/query/latest/), [useSWR](https://swr.vercel.app/) e [React Router](https://reactrouter.com/). Puoi costruire anche la tua soluzione, nel qual caso useresti Effetti sotto il cofano ma aggiungeresti anche logica per deduplicare le richieste, memorizzare nella cache le risposte ed evitare network waterfall (precaricando i dati o sollevando i requisiti di dati alle route).
 
 Puoi continuare a recuperare dati direttamente negli Effetti se nessuno di questi approcci ti conviene.
 
@@ -1605,7 +1605,7 @@ function ChatRoom({ roomId }) {
 
   useEffect(() => {
     const options = createOptions(); // Viene usata all'interno dell'Effetto
-    const connection = createConnection();
+    const connection = createConnection(options);
     connection.connect();
     return () => connection.disconnect();
   }, [createOptions]); // 🚩 Di conseguenza, queste dipendenze sono sempre diverse a ogni fase di commit

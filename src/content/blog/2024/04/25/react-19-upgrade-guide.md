@@ -646,7 +646,7 @@ const ref = useRef<number>(null);
 ref.current = 1;
 ```
 
-`MutableRef` è ora deprecato in favore di un unico tipo `RefObject` che `useRef` restituirà sempre:
+`MutableRefObject` è ora deprecato in favore di un unico tipo `RefObject` che `useRef` restituirà sempre:
 
 ```ts
 interface RefObject<T> {

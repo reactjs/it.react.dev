@@ -542,7 +542,7 @@ root.render(<App />);
 ```
 
 ```js
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { createConnection } from './chat.js';
 
 const serverUrl = 'https://localhost:1234';
@@ -1232,7 +1232,7 @@ li {
 
 </Sandpack>
 
-Al mount iniziale in StrictMode, i callback ref vengono tutti configurati, puliti e configurati di nuovo:
+Ora, al mount iniziale in StrictMode, i callback ref vengono tutti configurati, puliti e configurati di nuovo:
 
 ```
 ...

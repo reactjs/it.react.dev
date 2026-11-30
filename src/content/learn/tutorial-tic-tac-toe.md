@@ -1138,7 +1138,7 @@ JavaScript supporta le [closures](https://developer.mozilla.org/en-US/docs/Web/J
 
 </Note>
 
-Ora puoi aggiungere X al tabellone... ma solo al quadrato in alto a sinistra. La tua funzione `handleClick` è hardcoded per aggiornare l'indice del quadrato in alto a sinistra (`0`). Aggiorniamo `handleClick` per poter aggiornare qualsiasi quadrato. Aggiungi un argomento `i` alla funzione `handleClick` che accetta l'indice del quadrato da aggiornare:
+Ora puoi aggiungere X al tabellone... ma solo al quadrato in alto a sinistra. La tua funzione `handleClick` è hardcoded per aggiornare l'indice del quadrato in alto a sinistra (`0`). Aggiorniamo `handleClick` per poter aggiornare qualsiasi quadrato. Aggiungi un parametro `i` alla funzione `handleClick` che accetta l'indice del quadrato da aggiornare:
 
 ```js {4,6}
 export default function Board() {

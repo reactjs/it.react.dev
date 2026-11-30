@@ -49,7 +49,7 @@ Quando abbiamo rilasciato React Hooks nel 2018, la documentazione sugli Hooks pr
 **La nuova documentazione insegna React con gli Hooks fin dall'inizio.** La documentazione è divisa in due sezioni principali:
 
 * **[Impara React](/learn)** è un corso autogestito che insegna React da zero.
-* **[API Reference](/reference)** fornisce i dettagli e gli esempi d'uso per ogni API React.
+* **[API Reference](/reference/react)** fornisce i dettagli e gli esempi d'uso per ogni API React.
 
 Vediamo più da vicino cosa trovi in ciascuna sezione.
 
@@ -469,7 +469,7 @@ Nell'[API Reference](/reference/react), ogni API React ha ora una pagina dedicat
 - Hooks integrati come [`useState`](/reference/react/useState).
 - Componenti integrati come [`<Suspense>`](/reference/react/Suspense).
 - Componenti browser integrati come [`<input>`](/reference/react-dom/components/input).
-- API orientate ai framework come [`renderToPipeableStream`](/reference/react-dom/server/renderToReadableStream).
+- API orientate ai framework come [`renderToPipeableStream`](/reference/react-dom/server/renderToPipeableStream).
 - Altre API React come [`memo`](/reference/react/memo).
 
 Noterai che ogni pagina API è divisa in almeno due segmenti: *Reference* e *Usage*.
@@ -614,7 +614,7 @@ button { display: block; margin-top: 10px; }
 
 </Recipes>
 
-Alcune pagine API includono anche [Troubleshooting](/reference/react/useEffect#troubleshooting) (per problemi comuni) e [Alternatives](/reference/react-dom/findDOMNode#alternatives) (per API deprecate).
+Alcune pagine API includono anche [Troubleshooting](/reference/react/useEffect#troubleshooting) (per problemi comuni) e [Alternatives](https://18.react.dev/reference/react-dom/findDOMNode#alternatives) (per API deprecate).
 
 Speriamo che questo approccio renda l'API reference utile non solo per cercare un argomento, ma per vedere tutte le cose diverse che puoi fare con una data API — e come si collega alle altre.
 

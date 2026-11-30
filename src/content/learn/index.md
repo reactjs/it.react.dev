@@ -336,7 +336,7 @@ function MyButton() {
 }
 ```
 
-React chiamerà di nuovo la tua funzione componente. Questa volta, `count` sarà `1`. Poi sarà `2`. E così via.
+Chiamare `setCount` dice a React di chiamare di nuovo la funzione del tuo componente. Questo si chiama *ri-renderizzazione*. Questa volta, `count` sarà `1`. Poi sarà `2`. E così via.
 
 Se esegui il rendering dello stesso componente più volte, ognuno avrà il proprio state. Fai clic su ogni pulsante separatamente:
 
