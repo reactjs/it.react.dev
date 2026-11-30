@@ -21,12 +21,8 @@ React is a project of the [React Foundation](https://react.foundation/), hosted 
 
 ### Installation
 
-<<<<<<< HEAD
 1. `cd it.react.dev` to go into the project root
-=======
-1. `cd react.dev` to go into the project root
-2. `git remote add my-fork-name https://github.com/YOUR_USERNAME/react.dev.git` to add your fork as a remote. Replace `YOUR_USERNAME` with your GitHub username. You only need to do this once.
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+2. `git remote add my-fork-name https://github.com/YOUR_USERNAME/it.react.dev.git` to add your fork as a remote. Replace `YOUR_USERNAME` with your GitHub username. You only need to do this once.
 3. `yarn` to install the website's npm dependencies
 
 ### Running locally

@@ -1691,11 +1691,7 @@ startTransition(() => {
 });
 ```
 
-<<<<<<< HEAD
-La funzione che passi a `startTransition` deve essere sincrona. Non puoi contrassegnare un aggiornamento come Transizione così:
-=======
-The function you pass to `startTransition` can be synchronous or asynchronous. However, updates scheduled in a `setTimeout` callback aren't marked as Transitions:
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+La funzione che passi a `startTransition` può essere sincrona o asincrona. Tuttavia, gli aggiornamenti pianificati in un callback di `setTimeout` non sono contrassegnati come Transizioni:
 
 ```js
 startTransition(() => {

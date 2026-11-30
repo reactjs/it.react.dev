@@ -1373,11 +1373,7 @@ Potresti avere un provider senza `value` nell'albero:
 
 Se dimentichi di specificare `value`, è come passare `value={undefined}`.
 
-<<<<<<< HEAD
 Potresti anche aver usato per errore un nome di prop diverso:
-=======
-You may have also used a different prop name by mistake:
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 ```js {1,2}
 // 🚩 Non funziona: la prop dovrebbe chiamarsi "value"

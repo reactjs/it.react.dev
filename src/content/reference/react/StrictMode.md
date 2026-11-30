@@ -1232,11 +1232,7 @@ li {
 
 </Sandpack>
 
-<<<<<<< HEAD
-Al mount iniziale in StrictMode, i callback ref vengono tutti configurati, puliti e configurati di nuovo:
-=======
-Now on initial mount in StrictMode, the ref callbacks are all setup, cleaned up, and setup again:
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+Ora, al mount iniziale in StrictMode, i callback ref vengono tutti configurati, puliti e configurati di nuovo:
 
 ```
 ...

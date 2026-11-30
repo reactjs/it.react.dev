@@ -50,23 +50,13 @@ Questa pagina è stata tradotta automaticamente e supervisionata da un maintaine
 
 Un boundary Suspense attende che il suo contenuto sia pronto prima di rivelarlo. Qualsiasi elemento tra i seguenti impedisce a un boundary di rivelare il suo contenuto:
 
-<<<<<<< HEAD
 - Lazy-loading del codice del componente con [`lazy`](/reference/react/lazy).
 - Lettura di una Promise con [`use`](/reference/react/use), inclusi dati in streaming da [componenti Server](/reference/rsc/server-components) o caricati tramite un [framework abilitato a Suspense](#suspense-enabled-frameworks).
 - Caricamento di un foglio di stile renderizzato con [`<link rel="stylesheet">` e una prop `precedence`.](/reference/react-dom/components/link#special-rendering-behavior) React blocca il boundary finché il foglio di stile non è caricato, fino a un timeout. [Vedi un esempio sotto.](#waiting-for-a-stylesheet-to-load)
 - Attesa dell'arrivo dell'HTML di un boundary di grandi dimensioni durante la renderizzazione server in streaming. L'invio dell'HTML richiede tempo, quindi un boundary con contenuto sufficiente si attiva anche quando nulla al suo interno va in sospensione. React rivela il contenuto man mano che l'HTML arriva.
-- Caricamento dei font. Suspense non attende i font per impostazione predefinita, ma un aggiornamento con [`<ViewTransition>`](/reference/react/ViewTransition) attende il caricamento dei nuovi font, fino a un timeout, così il testo non lampeggia con un font di fallback. [Vedi un esempio sotto.](#waiting-for-a-font-to-load)
-- Caricamento delle immagini. Suspense non attende le immagini per impostazione predefinita, ma durante un aggiornamento con [`<ViewTransition>`](/reference/react/ViewTransition), React blocca il boundary finché l'immagine non è caricata, fino a un timeout. Aggiungere un gestore `onLoad` esclude una specifica immagine da questo comportamento. [Vedi un esempio sotto.](#waiting-for-an-image-to-load)
+- Caricamento dei font. Suspense non attende i font per impostazione predefinita, ma quando un [`<ViewTransition>`](/reference/react/ViewTransition) anima la rivelazione di un boundary, React attende fino a 500 ms che i nuovi font si carichino, così il testo non lampeggia con un font di fallback. [Vedi un esempio sotto.](#waiting-for-a-font-to-load)
+- Caricamento delle immagini. Suspense non attende le immagini per impostazione predefinita, ma quando un [`<ViewTransition>`](/reference/react/ViewTransition) anima la rivelazione di un boundary, React attende fino a 500 ms che le immagini visibili si carichino prima di avviare l'animazione. Impostare `loading="lazy"` o aggiungere un gestore `onLoad` esclude una specifica immagine da questo comportamento. [Vedi un esempio sotto.](#waiting-for-an-image-to-load)
 - <ExperimentalBadge /> Esecuzione di lavoro di renderizzazione CPU-bound dentro un boundary [`<Suspense defer>`](#props).
-=======
-- Lazy-loading component code with [`lazy`](/reference/react/lazy).
-- Reading a Promise with [`use`](/reference/react/use), including data streamed from [Server Components](/reference/rsc/server-components) or loaded through a [Suspense-enabled framework](#suspense-enabled-frameworks).
-- Loading a stylesheet rendered with [`<link rel="stylesheet">` and a `precedence` prop.](/reference/react-dom/components/link#special-rendering-behavior) React blocks the boundary until the stylesheet loads, up to a timeout. [See an example below.](#waiting-for-a-stylesheet-to-load)
-- Waiting for a large boundary's HTML to arrive during streaming server rendering. Sending HTML takes time, so a boundary with enough content activates even when nothing in it suspends. React reveals the content as the HTML arrives.
-- Loading fonts. Suspense doesn't wait for fonts by default, but when a [`<ViewTransition>`](/reference/react/ViewTransition) animates a boundary's reveal, React waits up to 500 ms for new fonts to load so text doesn't flash with a fallback font. [See an example below.](#waiting-for-a-font-to-load)
-- Loading images. Suspense doesn't wait for images by default, but when a [`<ViewTransition>`](/reference/react/ViewTransition) animates a boundary's reveal, React waits up to 500 ms for visible images to load before starting the animation. Setting `loading="lazy"` or adding an `onLoad` handler opts a specific image out. [See an example below.](#waiting-for-an-image-to-load)
-- <ExperimentalBadge /> Performing CPU-bound render work inside a [`<Suspense defer>`](#props) boundary.
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 <Note>
 
@@ -2918,15 +2908,9 @@ Dove posizioni il `<ViewTransition>` rispetto al boundary determina se fallback 
 
 ### Attendere il caricamento di un font {/*waiting-for-a-font-to-load*/}
 
-<<<<<<< HEAD
-Quando un [`<ViewTransition>`](/reference/react/ViewTransition) anima la rivelazione di un boundary Suspense, React attende i nuovi font introdotti dal contenuto, fino a un timeout, così il testo non lampeggia con un font di fallback. Questo avviene solo durante un aggiornamento con `<ViewTransition>`.
+Quando un [`<ViewTransition>`](/reference/react/ViewTransition) anima la rivelazione di un boundary Suspense, React attende fino a 500 ms i nuovi font introdotti dal contenuto, così il testo non lampeggia con un font di fallback. Questo avviene solo durante un aggiornamento con `<ViewTransition>`.
 
-Nell'esempio sotto, il boundary Suspense è avvolto in un `<ViewTransition>` e il componente `Quote` va in sospensione mentre i suoi dati si caricano. Renderizzare la citazione avvia il download del font. React mantiene visibile il fallback finché il font non è caricato, così la citazione appare già nel suo font.
-=======
-When a [`<ViewTransition>`](/reference/react/ViewTransition) animates a Suspense boundary's reveal, React waits up to 500 ms for new fonts the content introduces so the text doesn't flash with a fallback font. This only happens during a `<ViewTransition>` update.
-
-In the example below, the Suspense boundary is wrapped in a `<ViewTransition>`, and the `Quote` component suspends while its data loads. Rendering the quote loads a stylesheet that introduces the font. React keeps the fallback visible while the stylesheet and font load. If the font loads within the 500 ms limit, the quote appears already in its font.
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+Nell'esempio sotto, il boundary Suspense è avvolto in un `<ViewTransition>` e il componente `Quote` va in sospensione mentre i suoi dati si caricano. Renderizzare la citazione carica un foglio di stile che introduce il font. React mantiene visibile il fallback mentre si caricano il foglio di stile e il font. Se il font si carica entro il limite di 500 ms, la citazione appare già nel suo font.
 
 A titolo di confronto, il secondo pulsante esegue lo stesso aggiornamento senza React. Nulla attende il font, quindi il testo appare prima in un font di fallback e poi cambia:
 
@@ -3013,14 +2997,8 @@ export default function VanillaQuote() {
 ```
 
 ```js src/font.js hidden
-<<<<<<< HEAD
-// Aggiungi un parametro univoco così il font non è in cache
-// e ogni esecuzione mostra la fase di caricamento.
-export function freshFontUrl() {
-=======
 export function freshStylesheetUrl() {
-  // Add a unique parameter so the stylesheet isn't cached.
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+  // Aggiungi un parametro univoco così il foglio di stile non è in cache.
   return (
     'https://fonts.googleapis.com/css2?family=Caveat&display=swap' +
     '&t=' +
@@ -3029,7 +3007,7 @@ export function freshStylesheetUrl() {
 }
 
 export function freshFontUrl() {
-  // Add a unique parameter so the font isn't cached.
+  // Aggiungi un parametro univoco così il font non è in cache.
   return (
     'https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjfJ9eIWpYT5Kmgq3sw.woff2' +
     '?t=' +
@@ -3095,17 +3073,9 @@ hr {
 
 ### Attendere il caricamento di un'immagine {/*waiting-for-an-image-to-load*/}
 
-<<<<<<< HEAD
-Quando un [`<ViewTransition>`](/reference/react/ViewTransition) anima la rivelazione di un boundary Suspense, React attende il caricamento delle immagini visibili, fino a un timeout, così l'animazione non inizia con un'immagine a metà caricamento. Questo avviene solo durante un aggiornamento con `<ViewTransition>`. Aggiungere un gestore `onLoad` esclude una specifica immagine da questo comportamento, anche dentro un `<ViewTransition>`.
+Quando un boundary Suspense rivela contenuto dentro un [`<ViewTransition>`](/reference/react/ViewTransition), React attende fino a 500 ms che le immagini visibili si carichino prima di avviare l'animazione. Impostare `loading="lazy"` o aggiungere un gestore `onLoad` esclude un'immagine da questo comportamento.
 
-Nell'esempio sotto, il boundary Suspense è avvolto in un `<ViewTransition>` e mostra uno skeleton del profilo finché il ritratto non è caricato.
-
-A titolo di confronto, il secondo pulsante esegue lo stesso aggiornamento senza React. Nulla attende l'immagine, quindi la card appare immediatamente e l'immagine compare quando si carica:
-=======
-When a Suspense boundary reveals content inside a [`<ViewTransition>`](/reference/react/ViewTransition), React waits up to 500 ms for visible images to load before starting the animation. Setting `loading="lazy"` or adding an `onLoad` handler opts an image out.
-
-Compare the same boundary inside and outside a `<ViewTransition>`. Inside, React keeps the profile skeleton visible for up to 500 ms while the image loads, so the card can be revealed with its image already in place. Outside, Suspense stops showing the skeleton as soon as the Promise resolves. If the image is still loading, the card appears first and the image pops in afterward:
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+Confronta lo stesso boundary dentro e fuori da un `<ViewTransition>`. Dentro, React mantiene visibile lo skeleton del profilo per un massimo di 500 ms mentre l'immagine si carica, così la card può essere rivelata con l'immagine già al suo posto. Fuori, Suspense smette di mostrare lo skeleton non appena la Promise si risolve. Se l'immagine è ancora in caricamento, la card appare prima e l'immagine compare dopo:
 
 <Sandpack>
 
@@ -3169,12 +3139,7 @@ export default function App() {
 ```
 
 ```js src/image.js hidden
-<<<<<<< HEAD
-// Aggiungi un parametro univoco così l'immagine non è in cache
-// e ogni esecuzione mostra la fase di caricamento.
-export function freshImageUrl() {
-=======
-// Normally, the caching logic would be inside a framework.
+// Normalmente, la logica di caching starebbe dentro un framework.
 const cache = new Map();
 
 export function fetchImageSrc(cacheKey) {
@@ -3185,10 +3150,9 @@ export function fetchImageSrc(cacheKey) {
 }
 
 async function loadImageSrc() {
-  // Delay the response so the Suspense fallback is visible.
+  // Ritarda la risposta così il fallback Suspense è visibile.
   await new Promise(resolve => setTimeout(resolve, 1000));
-  // Add a unique parameter so the image isn't cached.
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+  // Aggiungi un parametro univoco così l'immagine non viene messa in cache.
   return 'https://react.dev/images/team/jack-pope.jpg?t=' + Date.now();
 }
 ```

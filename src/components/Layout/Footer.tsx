@@ -124,13 +124,8 @@ export function Footer() {
           <FooterLink href="https://lfprojects.org/policies/privacy-policy/">
             Privacy
           </FooterLink>
-<<<<<<< HEAD
-          <FooterLink href="https://opensource.fb.com/legal/terms/">
-            Termini
-=======
           <FooterLink href="https://lfprojects.org/policies/terms-of-use/">
-            Terms
->>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
+            Termini
           </FooterLink>
           <FooterLink href="https://lfprojects.org/policies/">
             Policies
